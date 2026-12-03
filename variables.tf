@@ -44,11 +44,27 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.machine_learning_inference_clusters : (
+        v.cluster_purpose == null || (contains(["DenseProd", "DevTest", "FastProd"], v.cluster_purpose))
+      )
+    ])
+    error_message = "must be one of: DenseProd, DevTest, FastProd"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.machine_learning_inference_clusters : (
+        v.identity == null || (contains(["UserAssigned", "SystemAssigned", "SystemAssigned, UserAssigned"], v.identity.type))
+      )
+    ])
+    error_message = "must be one of: UserAssigned, SystemAssigned, SystemAssigned, UserAssigned"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.machine_learning_inference_clusters : (
         v.tags == null || (length(v.tags) <= 50)
       )
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 10 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 8 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
