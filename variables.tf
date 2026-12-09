@@ -19,6 +19,10 @@ Optional:
         - key (optional)
         - leaf_domain_label (optional)
         - overwrite_existing_domain (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
 EOT
 
   type = map(object({
@@ -39,6 +43,11 @@ EOT
       key                       = optional(string)
       leaf_domain_label         = optional(string)
       overwrite_existing_domain = optional(bool)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
     }))
   }))
   validation {

@@ -27,5 +27,14 @@ resource "azurerm_machine_learning_inference_cluster" "machine_learning_inferenc
       overwrite_existing_domain = ssl.value.overwrite_existing_domain
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 
